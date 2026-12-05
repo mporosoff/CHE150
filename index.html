@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHE 150 Exam Prep</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -176,6 +176,7 @@ button { font-family: inherit; }
 }
 .notes-callout b { color: var(--accent); font-weight: 600; }
 sub { font-size: 0.72em; line-height: 0; vertical-align: -0.28em; }
+sup { font-size: 0.72em; line-height: 0; vertical-align: 0.42em; }
 .ans {
   display: inline-block; padding: 3px 12px; margin-block: 4px; border-radius: 7px;
   border: 1px solid rgba(245,165,36,0.45); background: rgba(245,165,36,0.08); color: #fde9c2; font-weight: 500;
@@ -323,9 +324,10 @@ kbd { font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 1px 6px
       <div class="exam-switch" role="group" aria-label="Choose an exam">
         <button class="exam-btn" data-exam="1" onclick="switchExam('1')">Exam I</button>
         <button class="exam-btn" data-exam="2" onclick="switchExam('2')">Exam II</button>
+        <button class="exam-btn" data-exam="3" onclick="switchExam('3')">Exam III</button>
       </div>
     </div>
-    <div class="subtitle" id="subtitle">Introduction to Sustainable Energy | Exam II Study Tool</div>
+    <div class="subtitle" id="subtitle">Introduction to Sustainable Energy | Exam III Study Tool</div>
   </div>
 </div>
 <div class="tabbar">
@@ -1588,6 +1590,665 @@ function guideExtra2() {
 
 
 // ═══════════════════════════════════════
+// EXAM III: TOPICS
+// ═══════════════════════════════════════
+Object.assign(TOPICS, {
+  "Nuclear Basics":          { icon:"⚛️", color:"var(--accent-teal)",   rgb:"45,212,191" },
+  "Binding Energy":          { icon:"🔗", color:"var(--accent-purple)", rgb:"167,139,250" },
+  "Fission & Nuclear Power": { icon:"☢️", color:"var(--accent-yellow)", rgb:"251,191,36" },
+  "Fusion":                  { icon:"🌟", color:"var(--accent-orange)", rgb:"251,146,60" },
+  "Biomass":                 { icon:"🌱", color:"var(--accent-green)",  rgb:"52,211,153" },
+  "Geothermal":              { icon:"🌋", color:"var(--accent-red)",    rgb:"248,113,113" },
+  "CO₂ Capture":             { icon:"🧪", color:"var(--accent-sky)",    rgb:"56,189,248" },
+  "Conservation & EVs":      { icon:"💡", color:"var(--accent-lime)",   rgb:"163,230,53" }
+});
+
+// ═══════════════════════════════════════
+// EXAM III: PRACTICE PROBLEMS (20 total)
+// ═══════════════════════════════════════
+const PROBLEMS_3 = [
+  {
+    id:1, topic:"Nuclear Basics", difficulty:"Easy",
+    question:"Q1. Use Z(H) = 1, Z(Ne) = 10, Z(Na) = 11, Z(Co) = 27, Z(Ni) = 28, Z(I) = 53, Z(Rn) = 86, Z(Ra) = 88, Z(Th) = 90, Z(U) = 92.\n\n(a) Give Z, N, and A for ^{2}H, ^{137}I, ^{235}U, and ^{238}U. Which two are isotopes of each other?\n(b) Complete each nuclear equation by balancing A and Z:\n   (i) β^{−} decay: ^{60}Co → ? + e^{−} + ν̄\n   (ii) β^{+} decay: ^{22}Na → ? + e^{+} + ν\n   (iii) α decay: ^{226}Ra → ? + ^{4}He\n   (iv) neutron capture: n + ^{232}Th → ? + γ\n(c) Tritium (^{3}H), a fusion fuel, has a half-life of 12.3 years. Find the decay constant λ, the fraction of a tritium supply left after 5 years, and how long it takes to fall to 10% of its starting amount.",
+    hint:"A = Z + N. Isotopes have the same Z but a different N. In a nuclear equation, the mass numbers (A) and the charges (Z) must add up to the same totals on both sides. An electron counts as Z = −1 and a positron as Z = +1, both with A = 0. For decay, N(t) = N₀exp(−λt) and t_{1/2} = ln(2)/λ.",
+    solution:`(a) A = Z + N, so N = A − Z
+    ^{2}H:    Z = 1,  N = 1,   A = 2
+    ^{137}I:  Z = 53, N = 84,  A = 137
+    ^{235}U:  Z = 92, N = 143, A = 235
+    ^{238}U:  Z = 92, N = 146, A = 238
+    ^{235}U and ^{238}U are [[isotopes]]: same Z (92), different N.
+
+(b) Balance A (top numbers) and Z (charge) on both sides.
+    (i)   ^{60}Co → [[^{60}Ni]] + e^{−} + ν̄
+          A: 60 = 60;  Z: 27 = 28 + (−1)
+    (ii)  ^{22}Na → [[^{22}Ne]] + e^{+} + ν
+          A: 22 = 22;  Z: 11 = 10 + 1
+    (iii) ^{226}Ra → [[^{222}Rn]] + ^{4}He
+          A: 226 = 222 + 4;  Z: 88 = 86 + 2
+    (iv)  n + ^{232}Th → [[^{233}Th]] + γ
+          A: 1 + 232 = 233;  Z: 90 = 90
+
+(c) λ = ln(2)/t_{1/2} = 0.693/12.3 yr = [[0.0564 yr^{−1}]]
+
+    N/N₀ = exp(−λt) = exp(−0.0564 × 5) = [[0.754, so 75% remains]]
+
+    For N/N₀ = 0.10:
+    t = ln(1/0.10)/λ = 2.303/0.0564 = [[40.9 years]]`
+  },
+  {
+    id:2, topic:"Binding Energy", difficulty:"Medium",
+    question:"Q2. The average binding energy per nucleon, B/A, for ^{40}Ca is 8.55 MeV. Calculate the mass of a neutral ^{40}Ca nucleus. Use m_{p} = 1.0073 u, m_{n} = 1.0087 u, and c^{2} = 931.494 MeV/u.\n\n(Practice problem 1 from the Exam III Study Guide.)",
+    hint:"Calcium has Z = 20, so N = A − Z = 20. Find the total binding energy B = (B/A) × A, convert it to a mass with B/c^{2}, and subtract it from the mass of the separate protons and neutrons: M = Z·m_{p} + N·m_{n} − B/c^{2}.",
+    solution:`^{40}Ca: Z = 20 protons, N = 40 − 20 = 20 neutrons
+
+Total binding energy:
+  B = (B/A) × A = 8.55 MeV × 40 = 342.0 MeV
+
+Mass equivalent of B:
+  B/c^{2} = 342.0 MeV / (931.494 MeV/u) = 0.3672 u
+
+Mass of the separate nucleons:
+  Z·m_{p} + N·m_{n} = 20(1.0073) + 20(1.0087) = 40.3200 u
+
+M_{nucleus} = 40.3200 − 0.3672 = [[39.9529 u]]
+
+The nucleus weighs less than its separate parts. That missing
+mass (the mass defect) is the binding energy: B = Δm·c^{2}.`
+  },
+  {
+    id:3, topic:"Binding Energy", difficulty:"Medium",
+    question:"Q3. Calculate the total binding energy for a ^{49}Sc atom and a ^{49}V atom. Compare with ^{49}Ti (B = 426.8 MeV) and show that the most stable nucleus has the greatest binding energy.\n\nAtomic masses: m(^{49}Sc) = 48.9500 u (Z = 21), m(^{49}V) = 48.9485 u (Z = 23), m(^{49}Ti) = 48.9479 u (Z = 22)\nm_{p} = 1.0073 u, m_{n} = 1.0087 u, m_{e} = 0.0005 u, c^{2} = 931.494 MeV/u\n\n(Practice problem 2 from the Exam III Study Guide.)",
+    hint:"These are atomic masses, so they include the electrons. Use M_{atom} = Z(m_{p} + m_{e}) + N·m_{n} − B/c^{2}, which rearranges to B = [Z(m_{p} + m_{e}) + N·m_{n} − M_{atom}] × c^{2}. All three have A = 49 but different Z and N.",
+    solution:`B = [Z(m_{p} + m_{e}) + N·m_{n} − M_{atom}] × c^{2}
+m_{p} + m_{e} = 1.0073 + 0.0005 = 1.0078 u
+
+^{49}Sc: Z = 21, N = 28
+  21(1.0078) + 28(1.0087) = 21.1638 + 28.2436 = 49.4074 u
+  Δm = 49.4074 − 48.9500 = 0.4574 u
+  B = 0.4574 × 931.494 = [[426.1 MeV]]
+
+^{49}V: Z = 23, N = 26
+  23(1.0078) + 26(1.0087) = 23.1794 + 26.2262 = 49.4056 u
+  Δm = 49.4056 − 48.9485 = 0.4571 u
+  B = 0.4571 × 931.494 = [[425.8 MeV]]
+
+^{49}Ti with the same masses: Z = 22, N = 27
+  22(1.0078) + 27(1.0087) = 22.1716 + 27.2349 = 49.4065 u
+  Δm = 49.4065 − 48.9479 = 0.4586 u → B = 427.2 MeV
+  (426.8 MeV with more precise masses)
+
+Ranking: Ti > Sc > V
+
+[[^{49}Ti is the most stable]]: it has the largest binding energy
+and the smallest mass. ^{49}Sc and ^{49}V both decay into ^{49}Ti.
+
+Note: the Sc and V masses above are the standard values. If they
+are swapped, Sc appears more stable than Ti (427.5 vs. 427.2 MeV),
+which contradicts the observed decay of ^{49}Sc into ^{49}Ti.`
+  },
+  {
+    id:4, topic:"Binding Energy", difficulty:"Medium",
+    question:"Q4. (a) Using the atomic masses below, find the binding energy per nucleon, B/A, for ^{4}He, ^{56}Fe, and ^{235}U.\n\nm(^{4}He) = 4.0026 u (Z = 2)\nm(^{56}Fe) = 55.9349 u (Z = 26)\nm(^{235}U) = 235.0439 u (Z = 92)\nm(^{1}H atom) = m_{p} + m_{e} = 1.0078 u\nm_{n} = 1.0087 u\n\n(b) Use your results to explain why splitting ^{235}U (fission) and joining light nuclei into helium (fusion) both release energy.",
+    hint:"B = [Z·m(^{1}H) + N·m_{n} − M_{atom}] × 931.494 MeV/u, then divide by A. Energy is released whenever the products are more tightly bound (higher B/A) than the reactants. Where does ^{56}Fe sit on a plot of B/A vs. A?",
+    solution:`B = [Z·m(^{1}H) + N·m_{n} − M_{atom}] × 931.494 MeV/u
+
+^{4}He: Z = 2, N = 2
+  2(1.0078) + 2(1.0087) − 4.0026 = 2.0156 + 2.0174 − 4.0026 = 0.0304 u
+  B = 28.3 MeV → B/A = 28.3/4 = [[7.08 MeV/nucleon]]
+
+^{56}Fe: Z = 26, N = 30
+  26.2028 + 30.2610 − 55.9349 = 0.5289 u
+  B = 492.7 MeV → B/A = 492.7/56 = [[8.80 MeV/nucleon]]
+
+^{235}U: Z = 92, N = 143
+  92.7176 + 144.2441 − 235.0439 = 1.9178 u
+  B = 1786.4 MeV → B/A = 1786.4/235 = [[7.60 MeV/nucleon]]
+
+(b) B/A rises from light nuclei to a peak near ^{56}Fe, then falls
+    slowly for heavy nuclei. Any reaction that moves nucleons toward
+    the iron peak makes them more tightly bound, and the extra
+    binding energy is released.
+    • Fission: ^{235}U (7.6 MeV/nucleon) splits into mid-size nuclei
+      (about 8.4 MeV/nucleon): ~0.8 MeV × 235 ≈ 180 MeV per fission.
+    • Fusion: ^{2}H (about 1.1 MeV/nucleon) joins into ^{4}He
+      (7.08 MeV/nucleon), a large jump per nucleon.
+    Iron cannot release energy by either process.`
+  },
+  {
+    id:5, topic:"Fission & Nuclear Power", difficulty:"Medium",
+    question:"Q5. Thorium-232 is abundant and has been proposed as a nuclear fuel, but it must first be converted into uranium-233. Using the rule from lecture (a nucleus is fissile if absorbing a slow neutron releases more than about 6 MeV), decide whether each target is fissile:\n\n(a) n + ^{232}Th → ^{233}Th + γ\n(b) n + ^{233}U → ^{234}U + γ\n\nm(^{232}Th) = 232.0381 u, m(^{233}Th) = 233.0416 u\nm(^{233}U) = 233.0396 u, m(^{234}U) = 234.0410 u\nm_{n} = 1.0087 u, c^{2} = 931.494 MeV/u",
+    hint:"ΔM = M_{final} − M_{initial}, then ΔE = ΔM·c^{2}. A negative ΔE means energy is released; compare its size with 6 MeV. In lecture, ^{238}U released less than 6 MeV (not fissile) and ^{235}U released more (fissile).",
+    solution:`(a) ΔM = m(^{233}Th) − [m(^{232}Th) + m_{n}]
+       = 233.0416 − (232.0381 + 1.0087)
+       = 233.0416 − 233.0468 = −0.0052 u
+    ΔE = ΔM·c^{2} = (−0.0052 u)(931.494 MeV/u) = −4.84 MeV
+    [[4.84 MeV < 6 MeV → ^{232}Th is NOT fissile]]
+
+(b) ΔM = m(^{234}U) − [m(^{233}U) + m_{n}]
+       = 234.0410 − (233.0396 + 1.0087)
+       = 234.0410 − 234.0483 = −0.0073 u
+    ΔE = (−0.0073 u)(931.494 MeV/u) = −6.80 MeV
+    [[6.80 MeV > 6 MeV → ^{233}U IS fissile]]
+
+Same pattern as lecture: ^{238}U (about 4.8 MeV) is not fissile and
+^{235}U (about 6.5 MeV) is. ^{232}Th acts like ^{238}U: it captures a
+neutron without splitting, and the ^{233}Th then decays into fissile
+^{233}U. That is why thorium is called "fertile" rather than fissile.`
+  },
+  {
+    id:6, topic:"Fission & Nuclear Power", difficulty:"Medium",
+    question:"Q6. One possible fission of uranium-235 is\n\nn + ^{235}U → ^{236}U → ^{141}Ba + ^{92}Kr + 3n\n\nm(^{235}U) = 235.0439 u, m(^{141}Ba) = 140.9144 u, m(^{92}Kr) = 91.9262 u, m_{n} = 1.0087 u\n\n(a) How much energy (MeV) is released by this fission?\n(b) Fissions of ^{235}U release about 180 MeV on average. Using 180 MeV per fission, how much energy (J) is released by fissioning 1 kg of ^{235}U? How many kg of octane (ΔH = −47.9 MJ/kg) release the same energy?\n(c) Natural uranium is only 0.72% ^{235}U (MW_{U} = 238 g/mol). Repeat (b) per gram of natural uranium.",
+    hint:"ΔE = (M_{products} − M_{reactants})c^{2}, and count all three product neutrons. For (b), convert 180 MeV to J (1 MeV = 1.6×10^{−13} J), then multiply by the number of ^{235}U atoms in 1 kg: (1000 g ÷ 235 g/mol) × N_{A}.",
+    solution:`(a) Reactants: m_{n} + m(^{235}U) = 1.0087 + 235.0439 = 236.0526 u
+    Products: 140.9144 + 91.9262 + 3(1.0087) = 235.8667 u
+    ΔM = 235.8667 − 236.0526 = −0.1859 u
+    ΔE = (−0.1859 u)(931.494 MeV/u) = [[−173 MeV per fission]]
+    (a little below the 180 MeV average)
+
+(b) Atoms in 1 kg: (1000 g / 235 g/mol)(6.02×10^{23}) = 2.56×10^{24}
+    Energy per fission: 180 MeV × 1.6×10^{−13} J/MeV = 2.88×10^{−11} J
+    E = (2.56×10^{24})(2.88×10^{−11} J) = [[7.4×10^{13} J per kg of ^{235}U]]
+
+    Octane: 7.4×10^{13} J / 4.79×10^{7} J/kg = [[1.5×10^{6} kg]]
+    One kilogram of ^{235}U matches about 1,500 tonnes of octane.
+
+(c) Per gram of natural uranium:
+    (1 g / 238 g/mol)(0.0072)(6.02×10^{23})(2.88×10^{−11} J)
+    = [[5.2×10^{8} J/g]] (about 520,000 MJ/kg), still ~10^{4}× octane.`
+  },
+  {
+    id:7, topic:"Fission & Nuclear Power", difficulty:"Medium",
+    question:"Q7. Assuming refined uranium for a nuclear power plant is enriched to 10% U-235, how much uranium is needed to operate a 1 GW nuclear power plant for 1 year? The plant operates at an overall efficiency of 35%.\n\nAssume every fission follows n + ^{235}U → ^{137}I + ^{96}Y + 3n and releases about 180 MeV. Use MW_{U} = 238 g/mol, N_{A} = 6.02×10^{23} mol^{−1}, and 1 MeV = 1.6×10^{−13} J.\n\n(Practice problem 4 from the Exam III Study Guide.)",
+    hint:"Follow the chain from lecture: electrical power → thermal power (÷ η) → fissions per second (÷ energy per fission) → mol ^{235}U per second (÷ N_{A}) → mol of enriched uranium per second (÷ 0.10) → grams per second (× 238 g/mol) → grams per year.",
+    solution:`Step 1: thermal power
+  P_{H} = P_{e}/η = 1 GW / 0.35 = 2.86 GW = 2.86×10^{9} J/s
+
+Step 2: fissions per second
+  Energy per fission = 180 MeV × 1.6×10^{−13} J/MeV = 2.88×10^{−11} J
+  2.86×10^{9} J/s ÷ 2.88×10^{−11} J/fission = 9.92×10^{19} fissions/s
+
+Step 3: mol of ^{235}U per second (one atom per fission)
+  9.92×10^{19} / 6.02×10^{23} = 1.65×10^{−4} mol ^{235}U/s
+
+Step 4: mol of enriched uranium (10% ^{235}U)
+  1.65×10^{−4} / 0.10 = 1.65×10^{−3} mol U/s
+
+Step 5: mass rate
+  1.65×10^{−3} mol/s × 238 g/mol = 0.392 g/s
+
+Step 6: one year
+  0.392 g/s × 3600 s/h × 24 h/d × 365 d/yr = 1.24×10^{7} g
+  = [[about 12,400 kg (12.4 tonnes) of 10%-enriched uranium]]`
+  },
+  {
+    id:8, topic:"Fission & Nuclear Power", difficulty:"Hard",
+    question:"Q8. A utility needs 800 MWe of new capacity and is comparing two plants:\n• Nuclear: 33% efficient, natural uranium fuel (0.72% ^{235}U, MW_{U} = 238 g/mol), 180 MeV per fission\n• Natural gas combined cycle: 55% efficient, CH₄ + 2O₂ → CO₂ + 2H₂O, ΔH = −55.5 MJ/kg CH₄\n\n(a) Find the fuel consumption of each plant in kg/s and tonnes/yr.\n(b) How many tonnes of CO₂ does the gas plant emit per year?\n(c) Mass is not conserved in nuclear reactions. How many kg of mass does the nuclear plant convert into energy each year? Use E = mc^{2} with c = 3.0×10^{8} m/s.",
+    hint:"For each plant, find P_{H} = P_{e}/η first. Nuclear: follow the lecture chain to grams of natural uranium per second. Gas: kg/s = P_{H} ÷ 55.5 MJ/kg. One mol CH₄ makes one mol CO₂, so multiply the mass of CH₄ by 44/16. For (c), the heat released in a year equals Δm·c^{2}.",
+    solution:`(a) Nuclear
+    P_{H} = 800 MW / 0.33 = 2.42×10^{9} J/s
+    Fissions/s = 2.42×10^{9} / (180 × 1.6×10^{−13} J) = 8.42×10^{19} s^{−1}
+    mol ^{235}U/s = 8.42×10^{19} / 6.02×10^{23} = 1.40×10^{−4} mol/s
+    mol natural U/s = 1.40×10^{−4} / 0.0072 = 1.94×10^{−2} mol/s
+    Mass rate = 1.94×10^{−2} × 238 = [[4.6 g/s (4.6×10^{−3} kg/s)]]
+    Per year: 4.62 g/s × 3.15×10^{7} s = [[146 tonnes/yr]]
+
+    Natural gas
+    P_{H} = 800 MW / 0.55 = 1.45×10^{9} J/s
+    ṁ_{CH₄} = 1.45×10^{9} J/s ÷ 55.5×10^{6} J/kg = [[26.2 kg/s]]
+    Per year: 26.2 × 3.15×10^{7} = [[8.3×10^{5} tonnes/yr]]
+    The gas plant burns about 5,700× more fuel by mass, even
+    though it is more efficient.
+
+(b) CO₂ = 26.2 kg/s × (44/16) = 72.1 kg/s
+    × 3.15×10^{7} s/yr = [[2.3×10^{6} tonnes CO₂/yr]]
+    The nuclear plant emits no CO₂ while operating.
+
+(c) Heat per year = 2.42×10^{9} J/s × 3.15×10^{7} s = 7.6×10^{16} J
+    Δm = E/c^{2} = 7.6×10^{16} / (3.0×10^{8})^{2} = [[0.85 kg/yr]]
+    Less than a kilogram of mass, out of 146 tonnes of fuel,
+    supplies a full year of power.`
+  },
+  {
+    id:9, topic:"Fission & Nuclear Power", difficulty:"Medium",
+    question:"Q9. Each fission releases about 3 neutrons, and one neutron generation in a reactor lasts about 10^{−4} s. Let k be the average number of neutrons per fission that go on to cause another fission.\n\n(a) List what can happen to a neutron released by fission.\n(b) Starting from a single fission with k = 1.01, how many fissions occur in the generation 1 s later?\n(c) Write your result in the form N(t) = N₀exp(at). What is a?\n(d) What happens if k = 0.99? Why must a power reactor be held at k = 1.00?",
+    hint:"After n generations, N = N₀k^{n}. In 1 s there are 1 s ÷ 10^{−4} s = 10,000 generations. To evaluate a huge power, use k^{n} = exp(n·ln k). Matching N₀k^{n} to N₀exp(at) with n = t/(10^{−4} s) gives a = ln(k)/(10^{−4} s).",
+    solution:`(a) A neutron from fission can
+    1) be absorbed by ^{235}U → another fission
+    2) be absorbed by ^{238}U (or other material) → no fission
+    3) escape the uranium
+
+(b) Generations in 1 s: n = 1 s / 10^{−4} s = 10,000
+    N = N₀k^{n} = (1.01)^{10000} = exp(10,000 × ln 1.01) = exp(99.5)
+      = [[1.6×10^{43} fissions]]
+
+(c) a = ln(k)/(10^{−4} s) = 0.00995/10^{−4} s = [[99.5 s^{−1}]]
+    N(t) = exp(99.5t) with t in seconds: exponential growth.
+
+(d) k = 0.99: N = (0.99)^{10000} = exp(−100.5) ≈ 2×10^{−44}
+    The chain [[dies out]] almost at once.
+
+    k = 1: each fission causes exactly one more, so the fission
+    rate and the power stay constant. k > 1 is a runaway chain
+    reaction; k < 1 terminates. A 1% change swings the rate by
+    a factor of 10^{43} in one second, so the reactor must be held
+    at exactly k = 1.00.`
+  },
+  {
+    id:10, topic:"Fusion", difficulty:"Medium",
+    question:"Q10. Deuterium-helium-3 fusion is studied because its products are a helium nucleus and a proton, with no neutron:\n\n^{2}H + ^{3}He → ^{4}He + ^{1}H\n\nm(^{2}H) = 2.0141 u, m(^{3}He) = 3.0160 u, m(^{4}He) = 4.0026 u, m(^{1}H) = 1.0078 u, 1 u = 1.6605×10^{−27} kg\n\n(a) How much energy (MeV) is released per reaction?\n(b) What is the energy released per kg of fuel (^{2}H + ^{3}He), in TJ/kg?\n(c) Compare with d-t fusion (338 TJ/kg), ^{235}U fission at 180 MeV per fission (74 TJ/kg), and natural gas (55.5 MJ/kg).",
+    hint:"ΔE = (M_{products} − M_{reactants})c^{2} with c^{2} = 931.494 MeV/u. For (b), divide the energy per reaction (in J) by the mass of one ^{2}H plus one ^{3}He (in kg). 1 TJ = 10^{12} J.",
+    solution:`(a) Reactants: 2.0141 + 3.0160 = 5.0301 u
+    Products: 4.0026 + 1.0078 = 5.0104 u
+    ΔM = 5.0104 − 5.0301 = −0.0197 u
+    ΔE = (−0.0197 u)(931.494 MeV/u) = [[−18.4 MeV per reaction]]
+
+(b) Energy per reaction: 18.35 MeV × 1.6×10^{−13} J/MeV = 2.94×10^{−12} J
+    Fuel mass per reaction: 5.0301 u × 1.6605×10^{−27} kg/u = 8.35×10^{−27} kg
+    E/m = 2.94×10^{−12} J / 8.35×10^{−27} kg = 3.5×10^{14} J/kg = [[352 TJ/kg]]
+
+(c) d-^{3}He (352 TJ/kg) is about the same as d-t (338 TJ/kg)
+    About 5× ^{235}U fission (74 TJ/kg)
+    About 6 million × natural gas (55.5 MJ/kg = 5.55×10^{−5} TJ/kg)
+    Fusion releases the most energy per kg of any fuel in this
+    course because the jump in binding energy per nucleon, from
+    ^{2}H and ^{3}He up to ^{4}He, is so large.`
+  },
+  {
+    id:11, topic:"Biomass", difficulty:"Hard",
+    question:"Q11. (a) Write the balanced reactions for photosynthesis of glucose, fermentation of glucose to ethanol, and combustion of ethanol. Add them up to show why ethanol from biomass is called carbon neutral.\n(b) What is the maximum mass of ethanol (C₂H₅OH, 46 g/mol) that can be made from 1 tonne of glucose (180 g/mol)?\n(c) E85 is 85% ethanol and 15% gasoline by volume. For 1 L of E85, find the energy content, the total CO₂ released per MJ, and the fossil CO₂ released per MJ (count the ethanol's CO₂ as carbon neutral). Compare with gasoline at 70.3 g CO₂/MJ.\n\nEthanol: 23.5 MJ/L, ρ = 0.789 kg/L\nGasoline (treat as octane, C₈H₁₈): 34.8 MJ/L, ρ = 0.792 kg/L, 114 g/mol\n\n(d) How many liters of E85 deliver the same energy as 1 L of gasoline?",
+    hint:"Fermentation: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. For (c), find the kg of each fuel in 1 L of E85, convert to mol, and use the combustion stoichiometry (2 CO₂ per ethanol, 8 CO₂ per octane). Energy = 0.85 L × 23.5 MJ/L + 0.15 L × 34.8 MJ/L.",
+    solution:`(a) Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂   (sunlight)
+    Fermentation:   C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂     (yeast)
+    Combustion:     2 × [C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O]
+    Adding them, the 6 CO₂ released (2 + 4) equal the 6 CO₂
+    absorbed, and everything else cancels.
+    [[Net CO₂ = 0: carbon neutral]]
+    (This ignores fossil energy for farming, fertilizer, and distilling.)
+
+(b) 1 tonne glucose = 10^{6} g ÷ 180 g/mol = 5,556 mol
+    Ethanol = 2 × 5,556 mol × 46 g/mol = 5.11×10^{5} g = [[511 kg]]
+    The other 489 kg leaves as CO₂.
+
+(c) Energy in 1 L of E85: 0.85(23.5) + 0.15(34.8) = 19.98 + 5.22 = [[25.2 MJ]]
+
+    Ethanol: 0.85 L × 0.789 kg/L = 0.671 kg ÷ 0.046 kg/mol = 14.6 mol
+      CO₂ = 2 × 14.6 = 29.2 mol × 44 g/mol = 1,283 g
+    Octane: 0.15 L × 0.792 kg/L = 0.119 kg ÷ 0.114 kg/mol = 1.04 mol
+      CO₂ = 8 × 1.04 = 8.34 mol × 44 g/mol = 367 g
+
+    Total: (1,283 + 367) g ÷ 25.2 MJ = [[65.5 g CO₂/MJ]]
+    Fossil only: 367 g ÷ 25.2 MJ = [[14.6 g CO₂/MJ]]
+    That is about 79% less fossil CO₂ per MJ than gasoline (70.3 g/MJ).
+
+(d) 34.8 MJ ÷ 25.2 MJ/L = [[1.38 L of E85]]
+    Ethanol's lower energy density means more fuel per mile.`
+  },
+  {
+    id:12, topic:"Biomass", difficulty:"Medium",
+    question:"Q12. A 50 MWe power plant runs continuously on switchgrass (17 MJ/kg) at 30% efficiency. Sunlight on the farmland averages 190 W/m^{2} over the year, and the harvested crop stores 0.8% of that sunlight as chemical energy.\n\n(a) How much biomass (tonnes/yr) does the plant burn?\n(b) How much farmland (km^{2}) does it need?\n(c) How much land would a solar PV farm need to make the same electricity at 18% efficiency (ignore panel spacing)? What does this say about biomass?",
+    hint:"Electricity per year: E_{e} = P_{e} × t. Fuel energy = E_{e}/η. Energy the crop stores per m^{2} per year = S × η_{photo} × t. Area = fuel energy ÷ (energy per m^{2}). For PV, the electricity per m^{2} is S × 0.18 × t; compare it with E_{e} directly.",
+    solution:`t = 3600 × 24 × 365 = 3.15×10^{7} s
+
+(a) E_{e} = 50×10^{6} W × 3.15×10^{7} s = 1.58×10^{15} J/yr
+    Fuel energy = 1.58×10^{15} / 0.30 = 5.26×10^{15} J/yr
+    Biomass = 5.26×10^{15} J ÷ 17×10^{6} J/kg = 3.1×10^{8} kg
+    = [[310,000 tonnes/yr]]
+
+(b) Energy stored per m^{2} = S × η × t
+    = 190 W/m^{2} × 0.008 × 3.15×10^{7} s = 4.79×10^{7} J/(m^{2}·yr)
+    Area = 5.26×10^{15} / 4.79×10^{7} = 1.10×10^{8} m^{2} = [[110 km^{2}]]
+    (about 11,000 hectares)
+
+(c) PV electricity per m^{2} = 190 × 0.18 × 3.15×10^{7} = 1.08×10^{9} J/(m^{2}·yr)
+    Area = 1.58×10^{15} / 1.08×10^{9} = 1.46×10^{6} m^{2} = [[1.5 km^{2}]]
+
+    Biomass needs about 75× more land for the same electricity:
+    the crop captures under 1% of the sunlight, and the power plant
+    then loses 70% of that as heat. Its advantage is that the fuel
+    can be stored and burned on demand.`
+  },
+  {
+    id:13, topic:"Geothermal", difficulty:"Medium",
+    question:"Q13. A geothermal plant draws brine from a well at 180 °C and rejects heat to a cooling tower at 35 °C. Assume the turbine reaches its Carnot efficiency and the generator is 95% efficient.\n\n(a) What is the Carnot efficiency of the turbine?\n(b) How much geothermal heat (MW) is needed for 25 MWe? If the brine (c = 4.18 kJ/(kg·K)) cools from 180 °C to 80 °C in the plant, what brine flow rate (kg/s) is required?\n(c) A ground-source heat pump supplies a house with 15 kW of heat in winter and has COP_{H} = 4.0. How much electrical power does it use, and how much heat does it pull from the ground?\n(d) Explain why a heat pump can deliver more heat than the electrical energy it uses without breaking the First Law.",
+    hint:"η_{C} = 1 − T_{C}/T_{H} with temperatures in K. Efficiencies multiply: Q_{geo} × η_{C} × η_{g} = P_{e}. Heat from the brine = ṁcΔT. For the heat pump, COP_{H} = Q_{H}/W and |Q_{H}| = |Q_{C}| + |W|.",
+    solution:`(a) T_{H} = 180 + 273 = 453 K,  T_{C} = 35 + 273 = 308 K
+    η_{C} = 1 − 308/453 = [[0.32 (32%)]]
+    Low reservoir temperatures keep geothermal efficiencies low.
+
+(b) Q_{geo} = P_{e}/(η_{C} × η_{g}) = 25 MW / (0.32 × 0.95) = [[82 MW of heat]]
+    ṁ = Q/(cΔT) = 82.2×10^{6} J/s / (4180 J/(kg·K) × 100 K)
+      = [[197 kg/s of brine]]
+
+(c) W = Q_{H}/COP_{H} = 15 kW / 4.0 = [[3.75 kW of electricity]]
+    Q_{C} = Q_{H} − W = 15 − 3.75 = [[11.25 kW from the ground]]
+    An electric resistance heater would need the full 15 kW.
+
+(d) A heat pump does not turn electricity into heat. It uses work
+    to move heat that already exists from a cold place (the ground)
+    to a warm one (the house). Energy is conserved, Q_{H} = Q_{C} + W,
+    and COP > 1 only means more heat is moved than work is supplied.`
+  },
+  {
+    id:14, topic:"CO₂ Capture", difficulty:"Easy",
+    question:"Q14. A coal plant's flue gas is about 10% CO₂, 10% H₂O, 5% O₂, and 75% N₂. A capture unit uses a solid adsorbent that selectively binds CO₂.\n\n(a) Concentrating CO₂ from 10% to 100% has ΔH ≈ 0. Use ΔG = ΔH − TΔS to explain why the separation needs an energy input.\n(b) Is adsorption of CO₂ exothermic or endothermic? What about desorption (regeneration)? Which step needs energy?\n(c) Why do capture units use two adsorbent beds?\n(d) The ideal minimum energy is 0.5 quad per Gt of CO₂, and a real process is about 10% efficient. How many quads would capturing 1.5 Gt of CO₂ per year take, and what fraction of US energy use (~100 quads/yr) is that?",
+    hint:"Unmixing gases lowers the entropy (ΔS < 0). Adsorption releases heat as CO₂ binds; regeneration must break those bonds. Think about how capture can continue while one bed is full. For (d), divide the ideal energy by the efficiency.",
+    solution:`(a) Going from a dilute mixture to pure CO₂ makes the gas more
+    ordered: [[ΔS < 0]]. With ΔH ≈ 0:
+    ΔG = ΔH − TΔS = −T(negative) → [[ΔG > 0, non-spontaneous]]
+    Gases mix on their own but never unmix on their own, so energy
+    must be put in.
+
+(b) Adsorption: CO₂ binds to the surface → [[exothermic, ΔH < 0]]
+    Desorption: those bonds are broken → [[endothermic, ΔH > 0]]
+    Desorption (regeneration) is where the energy goes in.
+
+(c) One bed adsorbs CO₂ from the flue gas while the other is
+    regenerated and releases concentrated CO₂. Valves swap the
+    beds when the first one fills, so capture runs continuously.
+
+(d) Real energy = 0.5 quad/Gt ÷ 0.10 = 5 quad/Gt
+    5 quad/Gt × 1.5 Gt = [[7.5 quads/yr]]
+    7.5/100 = [[7.5% of US energy use]]`
+  },
+  {
+    id:15, topic:"Conservation & EVs", difficulty:"Medium",
+    question:"Q15. A house replaces eight 75 W incandescent bulbs with LED bulbs that give the same light. The lights are on 4 h/day, and electricity costs $0.20/kWh. Efficacy: incandescent 15 lm/W, LED 125 lm/W.\n\n(a) What wattage LED replaces each bulb, and how much power is saved in total?\n(b) What is the electricity savings per year?\n(c) The incandescent bulbs' waste heat helped warm the house. During the 200-day heating season, that heat must now come from a natural gas furnace (95% efficient, gas at $1.50/therm, 1 therm = 1.055×10^{8} J). What is the extra heating cost, and what is the net savings per year?",
+    hint:"Light output (lumens) = power × efficacy. The LED power is that same light ÷ 125 lm/W. In winter, every watt the LEDs save must be replaced by the furnace: heat needed = power saved × hours on during the heating season, then ÷ furnace efficiency.",
+    solution:`(a) Light from one bulb: 75 W × 15 lm/W = 1,125 lm
+    LED: 1,125 lm ÷ 125 lm/W = [[9 W per bulb]]
+    Before: 8 × 75 = 600 W;  after: 8 × 9 = 72 W
+    Power saved = 600 − 72 = [[528 W]]
+
+(b) 0.528 kW × 4 h/day × 365 day/yr = 771 kWh/yr
+    771 kWh × $0.20/kWh = [[$154 per year]]
+
+(c) Heat the bulbs no longer supply during the heating season:
+    0.528 kW × 4 h/day × 200 day = 422 kWh × 3.6×10^{6} J/kWh = 1.52×10^{9} J
+    Gas needed: 1.52×10^{9} J / 0.95 = 1.60×10^{9} J
+    1.60×10^{9} J ÷ 1.055×10^{8} J/therm = 15.2 therms × $1.50 = [[$23 per year]]
+
+    Net savings = $154 − $23 = [[$131 per year]]
+    The heating penalty trims the savings but does not erase them.
+    In summer, cooler LEDs also reduce the air-conditioning load.`
+  },
+  {
+    id:16, topic:"Conservation & EVs", difficulty:"Medium",
+    question:"Q16. Assume that the batteries in an electric vehicle are designed to provide the same energy to the vehicle's wheels as 75 L of fuel (34.8 MJ/L) in the tank of a gasoline-powered vehicle. The batteries are charged by connecting them to a DC charger that can supply 30 A at 220 V. How long will it take to charge the batteries? Be sure to take the relative efficiencies of gasoline-powered vehicles (18%) and BEVs (85%) into account.\n\n(Practice problem 3 from the Exam III Study Guide.)",
+    hint:"Find the energy that actually reaches the wheels of the gasoline car (fuel energy × 0.18). The battery must store enough that 85% of it equals that wheel energy. The charger's power is P = IV, and t = E/P.",
+    solution:`Fuel energy: 75 L × 34.8 MJ/L = 2,610 MJ
+Energy to the wheels (gasoline car): 2,610 MJ × 0.18 = 470 MJ
+
+Battery energy needed (85% reaches the wheels):
+  E_{battery} = 470 MJ / 0.85 = 553 MJ = 5.53×10^{8} J
+
+Charger power: P = IV = 30 A × 220 V = 6,600 W = 6,600 J/s
+
+Charging time:
+  t = E/P = 5.53×10^{8} J ÷ 6,600 J/s = 8.37×10^{4} s
+  8.37×10^{4} s ÷ 3600 s/h = [[23 h]]
+
+The battery holds only about a fifth of the tank's energy
+(553 vs. 2,610 MJ) because the electric drivetrain wastes far less.`
+  },
+  {
+    id:17, topic:"Conservation & EVs", difficulty:"Medium",
+    question:"Q17. A driver covers 12,000 miles per year. Compare the annual CO₂ emissions of:\n• A gasoline car getting 32 mpg (treat gasoline as octane, C₈H₁₈: ρ = 0.72 kg/L, 114 g/mol; 1 gal = 3.79 L)\n• An electric car using 0.30 kWh/mile from the wall, charged from a natural gas power plant that is 50% efficient (CH₄: ΔH = −55.5 MJ/kg, 16 g/mol)\n\n(a) kg of CO₂ per year from the gasoline car\n(b) kg of CO₂ per year from the electric car\n(c) The annual savings, and how the answer changes if the grid is mostly wind and solar",
+    hint:"Gasoline: miles → gallons → L → kg → mol octane, then 8 mol CO₂ per mol octane. Electric: kWh → J (3.6×10^{6} J/kWh) → heat at the gas plant (÷ 0.50) → kg CH₄ (÷ 55.5 MJ/kg) → kg CO₂ (× 44/16).",
+    solution:`(a) Gasoline car
+    12,000 mi ÷ 32 mi/gal = 375 gal × 3.79 L/gal = 1,421 L
+    1,421 L × 0.72 kg/L = 1,023 kg octane ÷ 0.114 kg/mol = 8,976 mol
+    C₈H₁₈ + 12.5 O₂ → 8 CO₂ + 9 H₂O
+    CO₂ = 8 × 8,976 mol × 0.044 kg/mol = [[3,160 kg CO₂/yr]]
+
+(b) Electric car
+    12,000 mi × 0.30 kWh/mi = 3,600 kWh × 3.6×10^{6} J/kWh = 1.30×10^{10} J
+    Heat at the plant: 1.30×10^{10} / 0.50 = 2.59×10^{10} J
+    CH₄ burned: 2.59×10^{10} J ÷ 55.5×10^{6} J/kg = 467 kg
+    CH₄ + 2O₂ → CO₂ + 2H₂O, so CO₂ = 467 × (44/16) = [[1,280 kg CO₂/yr]]
+
+(c) Savings = 3,160 − 1,280 = [[about 1,880 kg CO₂/yr (59% less)]]
+    On a wind and solar grid, the electric car's operating CO₂
+    drops to nearly zero. On a coal grid the savings shrink,
+    because coal releases more CO₂ per MJ than natural gas.`
+  },
+  {
+    id:18, topic:"Solar Energy", difficulty:"Medium",
+    question:"Q18. A team tests a small black solar water heater (collector area 0.25 m^{2}) with and without a glass cover. Each trial records the water temperature before and after 10 minutes in the sun, using a thermometer that reads to ±1 °C.\n\nTrial 1: no cover, 9:30 am, sunny, 1.0 L water, ambient 18 °C, T_{i} = 25 °C, T_{f} = 25 °C (ΔT = 0 °C)\nTrial 2: no cover, 11:00 am, cloudy, 1.0 L, ambient 20 °C, T_{i} = 21 °C, T_{f} = 22 °C (ΔT = 1 °C)\nTrial 3: no cover, 4:30 pm, sunny, 0.5 L, ambient 23 °C, T_{i} = 22 °C, T_{f} = 23 °C (ΔT = 1 °C)\nTrial 4: cover, 12:00 pm, sunny, 1.0 L, ambient 25 °C, T_{i} = 21 °C, T_{f} = 27 °C (ΔT = 6 °C)\nTrial 5: cover, 12:30 pm, sunny, 1.0 L, ambient 26 °C, T_{i} = 22 °C, T_{f} = 28 °C (ΔT = 6 °C)\nTrial 6: cover, 1:00 pm, sunny, 0.5 L, ambient 26 °C, T_{i} = 22 °C, T_{f} = 34 °C (ΔT = 12 °C)\n\n(a) The team concludes that the cover makes the heater 6 to 12 times better. List three problems with the design of this experiment.\n(b) Describe a better experiment.\n(c) A meter later showed S = 800 W/m^{2} during Trial 4. What was the collector efficiency? If S was the same in Trial 6, what was its efficiency?\n(d) Give a short technical explanation for why a cover increases the temperature rise.",
+    hint:"Ask what changed between trials besides the cover: time of day, sky, water volume, and starting temperature compared with the air. Compare the size of ΔT with the thermometer's ±1 °C. For (c), η = mcΔT/(S·A·t) with t = 600 s.",
+    solution:`(a) Any three of:
+    1) Sunlight was not controlled. Every covered trial ran near
+       solar noon under a sunny sky; the uncovered trials ran in the
+       morning, late afternoon, or under clouds. The effect of the
+       cover is mixed up with the effect of sunlight.
+    2) The water volume changed (1.0 L vs. 0.5 L). The same energy
+       gives twice the ΔT in half the water, so Trial 6 is not
+       twice as good as Trial 4.
+    3) The starting temperature relative to the air changed. Trial 1
+       started 7 °C above ambient and was losing heat to the air;
+       the covered trials started 3 to 4 °C below ambient and gained
+       heat from the warm air.
+    4) Only one trial per condition, and ΔT values of 0 to 1 °C are
+       the same size as the ±1 °C thermometer resolution.
+    5) Irradiance was never measured, and 10 minutes is short for
+       a heater this size.
+
+(b) Change only the cover and hold everything else fixed: the same
+    volume of water, the same starting temperature (near ambient),
+    two identical heaters side by side (or alternating trials) at
+    the same time of day, with S measured by a meter. Run longer
+    (30 to 60 min) so ΔT is much larger than ±1 °C, and repeat each
+    condition at least 3 times.
+
+(c) Trial 4: Q = mcΔT = (1000 g)(4.18 J/(g·°C))(6 °C) = 25,080 J
+    Useful power = 25,080 J / 600 s = 41.8 W
+    Incident power = S·A = 800 W/m^{2} × 0.25 m^{2} = 200 W
+    η = 41.8 W / 200 W = [[0.21 (21%)]]
+
+    Trial 6: (500 g)(4.18)(12 °C) / 600 s = 41.8 W → [[also 21%]]
+    The "doubled" ΔT in Trial 6 came entirely from using half the water.
+
+(d) Glass lets visible sunlight through but blocks the infrared
+    radiation emitted by the warm absorber, and it stops wind from
+    carrying heat away by convection. More of the absorbed energy
+    stays in the water: the greenhouse effect.`
+  },
+  {
+    id:19, topic:"Integrated Exam Problem", difficulty:"Hard",
+    question:"Q19. A solar farm stores its midday surplus by splitting water into H₂ with an electrolyzer (70% efficient). The H₂ is kept in a 50 m^{3} tank at 200 atm and 25 °C. At night a fuel cell (50% efficient) runs the reaction H₂ + ½O₂ → H₂O(l), ΔH = −285.8 kJ/mol.\n\n(a) Treating H₂ as an ideal gas, how many moles and kg of H₂ are in the full tank?\n(b) How much electricity (MWh) can the fuel cell deliver from a full tank?\n(c) How much solar electricity (MWh) went into filling the tank? What is the round-trip efficiency?",
+    hint:"n = PV/RT with R = 0.0821 L·atm/(mol·K) and V in liters (1 m^{3} = 1000 L). Fuel cell electricity = n × 285.8 kJ/mol × 0.50. Splitting water takes the same 285.8 kJ/mol in reverse, divided by the electrolyzer efficiency. 1 MWh = 3.6×10^{9} J.",
+    solution:`(a) V = 50 m^{3} × 1000 L/m^{3} = 50,000 L,  T = 25 + 273 = 298 K
+    n = PV/RT = (200 atm)(50,000 L) / [(0.0821 L·atm/(mol·K))(298 K)]
+      = [[4.09×10^{5} mol H₂]]
+    Mass = 4.09×10^{5} mol × 2 g/mol = 8.17×10^{5} g = [[817 kg H₂]]
+
+(b) Chemical energy: 4.09×10^{5} mol × 285.8×10^{3} J/mol = 1.17×10^{11} J
+    Electricity: 1.17×10^{11} J × 0.50 = 5.84×10^{10} J
+    5.84×10^{10} J ÷ 3.6×10^{9} J/MWh = [[16.2 MWh]]
+
+(c) Electrolysis: H₂O(l) → H₂ + ½O₂, ΔH = +285.8 kJ/mol
+    Electricity in = 1.17×10^{11} J / 0.70 = 1.67×10^{11} J = [[46.3 MWh]]
+    Round trip = 16.2/46.3 = 0.70 × 0.50 = [[0.35 (35%)]]
+    About two-thirds of the stored solar energy is lost as heat,
+    the main drawback of hydrogen storage compared with batteries.`
+  },
+  {
+    id:20, topic:"Integrated Exam Problem", difficulty:"Medium",
+    question:"Q20. A sawmill burns wood scraps (17 MJ/kg, 50% carbon by mass) in a boiler that is 75% efficient. The boiler takes in liquid water at 20 °C and produces steam at 150 °C and 1 atm.\n\nc_{liquid} = 4.18 J/(g·°C), c_{steam} = 2.0 J/(g·°C), ΔH_{vap} = 2260 J/g at 100 °C\n\n(a) How much heat does it take to turn 1 kg of 20 °C water into 150 °C steam? Which step takes the most energy?\n(b) How many kg of wood are burned per tonne of steam?\n(c) How much CO₂ does that release? Should it count toward the sawmill's emissions?",
+    hint:"Split the heating into three steps: warm the liquid to 100 °C (mcΔT), boil it (mΔH_{vap}), then heat the steam to 150 °C (mcΔT). Divide the total by the boiler efficiency to get the fuel energy. For CO₂, multiply kg of carbon by 44/12.",
+    solution:`(a) Per gram of water:
+    1) Liquid, 20 → 100 °C: 4.18 × 80 = 334 J/g
+    2) Boil at 100 °C:      2,260 J/g
+    3) Steam, 100 → 150 °C: 2.0 × 50 = 100 J/g
+    Total = 2,694 J/g = [[2.69 MJ per kg of steam]]
+    [[Boiling takes 84%]] of the heat: the latent heat of
+    vaporization is large compared with sensible heating.
+
+(b) Heat per tonne of steam: 2.69 MJ/kg × 1000 kg = 2,694 MJ
+    Fuel energy: 2,694 MJ / 0.75 = 3,593 MJ
+    Wood: 3,593 MJ ÷ 17 MJ/kg = [[211 kg of wood per tonne of steam]]
+
+(c) Carbon: 211 kg × 0.50 = 106 kg C
+    CO₂: 106 kg × 44/12 = [[387 kg CO₂ per tonne of steam]]
+    The CO₂ is real, but the trees absorbed it from the air as they
+    grew. If the scraps would otherwise rot (releasing the same
+    carbon) or the forest regrows, burning them is close to carbon
+    neutral, unlike burning coal or natural gas for the same steam.`
+  }
+];
+
+// ═══════════════════════════════════════
+// EXAM III: FLASH CARDS
+// ═══════════════════════════════════════
+const DECKS_3 = {
+  E: { name:"Equations", color:"var(--accent)" },
+  C: { name:"Concepts",  color:"var(--accent-blue)" }
+};
+const CARDS_3 = [
+  // Equations
+  ["E","Mass-energy equivalence","E = mc^{2},   ΔE = Δm·c^{2}","Mass is not conserved in nuclear reactions.",true],
+  ["E","Nucleon count","A = Z + N","A = mass number, Z = protons, N = neutrons",true],
+  ["E","Mass of a nucleus","M_{nucleus} = Z·m_{p} + N·m_{n} − B/c^{2}","Rearrange to find B. Atomic masses include the electrons: use Z(m_{p} + m_{e}) in place of Z·m_{p}.",true],
+  ["E","Binding energy per nucleon","B/A","Higher B/A = more tightly bound. It peaks near ^{56}Fe.",true],
+  ["E","Energy released by a nuclear reaction","ΔE = (M_{products} − M_{reactants})·c^{2}","Negative ΔE = energy released. Count every neutron.",true],
+  ["E","Radioactive decay and half-life","N(t) = N₀·exp(−λt),   t_{1/2} = ln(2)/λ","At t = t_{1/2}, N = N₀/2.",true],
+  ["E","Fuel use in a nuclear plant","P_{e} → P_{H} = P_{e}/η → fissions/s = P_{H}/E_{fission} → mol ^{235}U/s (÷ N_{A}) → mol U/s (÷ fraction ^{235}U) → g/s (× MW_{U})","",true],
+  ["E","Chain reaction growth","N = N₀k^{n} = N₀·exp(n·ln k)","k = neutrons per fission that cause another fission; n = number of generations",true],
+  ["E","Heat pump, cooling mode","COP_{C} = Q_{C}/W","Heat removed per unit of work in.",true],
+  ["E","Heat pump, heating mode","COP_{H} = Q_{H}/W","Heat delivered per unit of work in.",true],
+  ["E","Geothermal plant","Q_{geo} × η_{C} × η_{g} = P_{e}","η_{C} = 1 − T_{C}/T_{H}",true],
+  ["E","Energy stored by photosynthesis","E = S × η × A × t","η is about 1% or less for most crops.",true],
+  ["E","CO₂ per MJ of fuel","(kg fuel per MJ) ÷ MW × (mol CO₂ per mol fuel) × 44 g/mol","",true],
+  ["E","Lighting power","P = lumens ÷ (lm/W)","Same light at higher efficacy = less power.",true],
+  ["E","Electrical power and charging time","P = IV,   t = E/P","",true],
+  ["E","Energy delivered to the wheels","E_{wheels} = E_{fuel} × η_{engine}","Electric drivetrains are far more efficient than gasoline engines.",true],
+
+  // Concepts
+  ["C","Isotopes","Same Z (same element), different N.","^{1}H, ^{2}H (deuterium), ^{3}H (tritium); ^{235}U and ^{238}U",false],
+  ["C","Mass number A vs. atomic mass","A is a whole-number count of nucleons; the atomic mass is measured in u and is close to, but not equal to, A.","",false],
+  ["C","Which nucleus with the same A is most stable?","The one with the greatest total binding energy (lowest mass). The others decay toward it.","^{49}Sc and ^{49}V both decay into ^{49}Ti.",false],
+  ["C","Fissile vs. non-fissile","A nucleus is fissile if absorbing a slow neutron releases enough energy to split it. ^{235}U is fissile; ^{238}U is not.","",false],
+  ["C","Why do fission and fusion both release energy?","Both move nucleons toward the B/A peak near ^{56}Fe, so the products are more tightly bound and the extra binding energy is released.","",false],
+  ["C","What happens to neutrons from fission?","Each one is absorbed by ^{235}U (another fission), absorbed by ^{238}U (no fission), or escapes the uranium.","",false],
+  ["C","Keeping a reactor steady","Exactly 1 neutron per fission causes another fission: steady. Fewer than 1: the reaction dies out. More than 1: chain reaction.","",false],
+  ["C","Nuclear vs. chemical energy","Nuclear reactions convert a measurable fraction of mass into energy (ΔE = Δmc^{2}), so per kg, fusion and fission release millions of times more energy than combustion.","",false],
+  ["C","Ethanol from biomass: four steps","1) Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂  2) Fermentation: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂  3) Dehydration (water removal)  4) Combustion","",false],
+  ["C","Why is biomass ethanol carbon neutral?","The CO₂ released by fermentation and combustion equals the CO₂ the plants absorbed during photosynthesis.","Ignores fossil energy used for farming, fertilizer, and processing.",false],
+  ["C","Ethanol vs. gasoline","Ethanol has less energy per liter and slightly less CO₂ per MJ, and its carbon came from the air recently.","",false],
+  ["C","Biomass: advantages and disadvantages","Pros: renewable, storable, dispatchable, carbon neutral in principle. Cons: crops capture only ~1% of sunlight, so it needs large areas of land, water, and fertilizer, and can compete with food.","",false],
+  ["C","Heat engine vs. heat pump","Heat engine: heat flows from hot to cold and part of it becomes work. Heat pump: work moves heat from cold to hot.","",false],
+  ["C","Heat pump cycle","Compressor (raises T and P) → condenser (vapor → liquid, releases heat) → expansion valve (lowers P) → evaporator (liquid → vapor, absorbs heat)","",false],
+  ["C","How can COP be greater than 1?","A heat pump moves existing heat instead of making it: Q_{H} = Q_{C} + W, so it delivers more heat than the work it uses.","",false],
+  ["C","Geothermal: advantages and disadvantages","Pros: steady baseload power, low emissions, small footprint; heat pumps work almost anywhere. Cons: few high-temperature sites, low Carnot efficiency, reservoirs can cool, high drilling cost.","",false],
+  ["C","Lighting efficacy","Light output per watt (lm/W). LEDs give far more light per watt than incandescent bulbs, which turn most of their power into heat.","",false],
+  ["C","LEDs and home heating","In winter the furnace must replace the waste heat the old incandescent bulbs gave off, which trims (but does not erase) the savings.","",false],
+  ["C","Electric vs. gasoline cars","EVs waste much less energy, but their CO₂ depends on the grid: lowest with wind, solar, hydro, or nuclear; highest with coal.","",false],
+  ["C","Why does separating CO₂ take energy?","Unmixing gases lowers entropy (ΔS < 0). With ΔH ≈ 0, ΔG = −TΔS > 0: non-spontaneous.","",false],
+  ["C","Adsorption vs. desorption","Adsorption (CO₂ binds to the adsorbent) is exothermic, ΔH < 0. Desorption (regeneration) is endothermic, ΔH > 0, and needs energy.","",false],
+  ["C","Two-bed CO₂ capture","One bed adsorbs CO₂ from flue gas while the other is regenerated to release concentrated CO₂; valves swap them so capture is continuous.","",false],
+  ["C","Designing a fair experiment","Change one variable at a time and hold the rest fixed (sunlight, volume, starting temperature, time of day). Measure the conditions, repeat each trial, and make the effect much larger than the measurement error.","",false]
+].map((c, i) => ({ id:i, deck:c[0], front:c[1], back:c[2], note:c[3], monoBack:c[4] }));
+
+// ═══════════════════════════════════════
+// EXAM III: STUDY GUIDE (imported from the Exam III Study Guide)
+// ═══════════════════════════════════════
+const GUIDE_3 = [
+  { title:"Mathematics", items:[
+    { html:"<b>Dimensional analysis:</b> Understand the different units we have covered in class, know the simple unit conversions; more complex conversions will be given, if needed", q:[8,17] },
+    { html:"<b>Scientific notation</b>", q:[6,9] },
+    { html:"<b>Exponential Growth:</b> Understand the parameters in the equation <span class='eq'>N(t) = N₀exp(at)</span> and fitting this equation to an exponential graph, compare with linear growth, <span class='eq'>y = mx + b</span>", q:[9], ex2:true }
+  ]},
+  { title:"Chemical Engineering Principles", items:[
+    { html:"<b>Basic Physics:</b> <span class='eq'>F = ma</span>, <span class='eq'>W = Fd</span>, <span class='eq'>KE = ½mv<sup>2</sup></span>, <span class='eq'>PE = mgh</span>, <span class='eq'>PV = nRT</span>, <span class='eq'>P = F/A</span>, <span class='eq'>P = IV</span>, <span class='eq'>V = IR</span>", q:[16,19], ex1:true },
+    { html:"<b>Stoichiometry:</b> Balancing an equation, converting from mass of one reactant to mass of a product or vice versa", q:[11,17,20] },
+    { html:"<b>Mass and energy balances</b> (input − output + generation = accumulation)", q:[13,15,20], ex2:true },
+    { html:"<b>Basic Thermodynamics:</b> 0th, 1st, 2nd and 3rd Laws", ex1:true, subs:[
+      { html:"<span class='eq'>ΔU = Q + W</span> (First Law)", ex1:true },
+      { html:"<span class='eq'>W = -PΔV</span> (pressure-volume work)", ex1:true },
+      { html:"<span class='eq'>ΔH = ΔU + PΔV</span> (Enthalpy)", ex1:true },
+      { html:"<span class='eq'>ΔG = ΔH - TΔS</span> (Gibbs Free Energy)", q:[14], ex1:true },
+      { html:"<span class='eq'>Q = mcΔT</span>", q:[18,20] },
+      { html:"Latent heat of fusion, vaporization (concepts, not the values)", q:[20], ex1:true },
+      { html:"Exothermic versus endothermic reactions", q:[14,19] },
+      { html:"Heat engines, Carnot efficiency, temperature conversions", q:[13], ex1:true }
+    ]}
+  ]},
+  { title:"Energy Technologies", items:[
+    { html:"<b>Energy Types:</b> Be able to discuss the various forms of energy (potential, kinetic, thermal, electromagnetic, electrical, chemical, nuclear, etc.) and utilize the First Law of Thermodynamics to convert between each", ex1:true, subs:[
+      { html:"Difference between Power and Energy", q:[15,16] },
+      { html:"Sankey Diagrams", ex1:true },
+      { html:"Energy Density: Convert between gravimetric/volumetric/molar energy density, what is the significance of each?", q:[6,10,11] }
+    ]},
+    { html:"<b>Fossil Fuels:</b> Coal, natural gas, crude oil, tight crude", ex1:true, subs:[
+      { html:"Understand the basics and advantages/disadvantages of fossil fuels", q:[8,17] }
+    ]},
+    { html:"<b>Pollution:</b> Different types (thermal, chemical, particulate, etc.), associated hazards", ex2:true, subs:[
+      { html:"Greenhouse gases, atmospheric chemistry (acid rain, NOx, SOx)", ex2:true },
+      { html:"Climate Change: Be able to explain the greenhouse effect, positive/negative feedback loops, albedo, ocean acidification", ex2:true }
+    ]},
+    { html:"<b>Solar Energy</b>", subs:[
+      { html:"Solar collector design, i.e. optimizing absorptivity/emissivity", q:[18], ex2:true },
+      { html:"Solar electricity generation: heat engines and photovoltaics", q:[12], ex2:true },
+      { html:"Advantages and disadvantages", ex2:true },
+      { html:"Irradiance/power governing equations", q:[12,18], ex2:true }
+    ]},
+    { html:"<b>Wind energy:</b> Understand the basic equations and advantages/disadvantages", ex2:true },
+    { html:"<b>Nuclear Energy</b>", subs:[
+      { html:"<span class='eq'>E = mc<sup>2</sup></span>", q:[6,8,10] },
+      { html:"Calculating the mass of a nucleus, energy release upon fission", q:[2,4,6] },
+      { html:"Determining stability of isotopes that all have the same A", q:[3] },
+      { html:"<span class='eq'>A = Z + N</span>", q:[1] }
+    ]}
+  ]},
+  { title:"Also Covered in Lecture", note:"Lectures 16 to 22", added:true, items:[
+    { html:"<b>Isotopes and nuclear equations:</b> Isotope notation, balancing A and Z, and half-life", q:[1] },
+    { html:"<b>Fission:</b> Binding energy per nucleon, fissile vs. non-fissile nuclei, neutrons per fission and chain reactions", q:[4,5,9] },
+    { html:"<b>Nuclear power plants:</b> Uranium consumption, and uranium vs. natural gas", q:[7,8] },
+    { html:"<b>Fusion:</b> Fusion reactions and energy per kg of fuel", q:[10] },
+    { html:"<b>Biomass:</b> Photosynthesis, fermentation, and combustion of ethanol; carbon neutrality; CO₂ per MJ; land requirements", q:[11,12,20] },
+    { html:"<b>Geothermal:</b> Geothermal power plants, heat engines vs. heat pumps, coefficient of performance", q:[13] },
+    { html:"<b>Conservation:</b> Lighting efficacy (lm/W), savings, and the heating penalty", q:[15] },
+    { html:"<b>Electric vehicles:</b> Charging time and CO₂ compared with gasoline", q:[16,17] },
+    { html:"<b>CO₂ capture:</b> Why separations need energy, adsorption and desorption, two-bed systems", q:[14] }
+  ]}
+];
+
+function guideExtra3() {
+  return `<div class="guide-block"><div class="guide-head"><div class="guide-title">Review Course Materials</div></div>
+    <p class="quote">Be sure you know how to do all HW problems, practice problems, and all problems covered in class. Replicating the solutions with given constants/parameters is a better method of studying than reviewing the answer.</p>
+    <p class="quote" style="margin-top:10px">The four practice problems from the Exam III study guide are worked out in
+      <button class="qlink" onclick="openProblem(2)">Q2</button> <button class="qlink" onclick="openProblem(3)">Q3</button>
+      <button class="qlink" onclick="openProblem(16)">Q16</button> <button class="qlink" onclick="openProblem(7)">Q7</button>
+      (study guide problems 1 to 4, in order).</p></div>
+  <div class="guide-block"><div class="guide-head"><div class="guide-title">Exam III Equation Sheet</div><div class="guide-note">A starting point for your notes sheet</div></div>
+    <div class="eqsheet">
+      <div class="eq-group"><h4>Given on the Exam</h4><ul>
+        <li>1 MeV = 1.6×10<sup>−13</sup> J</li><li>c<sup>2</sup> = 931.494 MeV/u</li><li>ΔE = Δmc<sup>2</sup></li>
+        <li>R = 8.314 J/(mol·K) = 0.0821 L·atm/(mol·K)</li><li>N<sub>A</sub> = 6.02×10<sup>23</sup> mol<sup>−1</sup></li><li>1 gal = 3.79 L</li>
+      </ul></div>
+      <div class="eq-group"><h4>Useful Information</h4><ul>
+        <li>m<sub>p</sub> = 1.0073 u</li><li>m<sub>n</sub> = 1.0087 u</li>
+        <li>m(<sup>235</sup>U) = 235.0439 u</li><li>m(<sup>137</sup>I) = 136.9179 u</li><li>m(<sup>96</sup>Y) = 95.9159 u</li>
+        <li>1 e = 1.60×10<sup>−19</sup> C</li><li>MW<sub>U</sub> = 238 g/mol</li>
+      </ul></div>
+      <div class="eq-group"><h4>Nuclear</h4><ul>
+        <li>A = Z + N</li><li>M<sub>nucleus</sub> = Zm<sub>p</sub> + Nm<sub>n</sub> − B/c<sup>2</sup></li>
+        <li>N(t) = N<sub>o</sub>exp(−λt), t<sub>1/2</sub> = ln(2)/λ</li>
+      </ul></div>
+      <div class="eq-group"><h4>Engines &amp; Heat Pumps</h4><ul>
+        <li>η<sub>C</sub> = 1 − T<sub>C</sub>/T<sub>H</sub></li><li>COP<sub>H</sub> = Q<sub>H</sub>/W, COP<sub>C</sub> = Q<sub>C</sub>/W</li>
+        <li>|Q<sub>H</sub>| = |Q<sub>C</sub>| + |W|</li>
+      </ul></div>
+      <div class="eq-group"><h4>Thermodynamics</h4><ul>
+        <li>Q = mcΔT, Q = mΔH<sub>vap</sub></li><li>ΔG = ΔH − TΔS</li><li>PV = nRT, P = IV</li>
+      </ul></div>
+      <div class="eq-group"><h4>Unit Prefixes</h4><ul>
+        <li>Nano 10<sup>−9</sup>, Micro 10<sup>−6</sup>, Milli 10<sup>−3</sup></li><li>Kilo 10<sup>3</sup>, Mega 10<sup>6</sup>, Giga 10<sup>9</sup></li><li>Tera 10<sup>12</sup></li>
+      </ul></div>
+    </div></div>`;
+}
+
+
+// ═══════════════════════════════════════
 // EXAM CONFIG
 // ═══════════════════════════════════════
 const EXAMS = {
@@ -1616,15 +2277,28 @@ const EXAMS = {
           <span><b>Bring:</b> a calculator and 1 sheet of handwritten notes (front and back)</span>`,
     lead: 'The Exam II study guide, topic by topic. Items marked Exam I review build on earlier material.',
     callout: `<b>Exam II:</b> Tuesday, Nov. 10, 3:25-4:40 pm, Goergen 108. You may bring <b>1 sheet of handwritten notes</b> (front and back). Building that sheet from this guide and the equation sheet below is good studying in itself.`
+  },
+  '3': {
+    label: 'Exam III', problems: PROBLEMS_3, cards: CARDS_3, guide: GUIDE_3, decks: DECKS_3, extra: guideExtra3,
+    title: 'Get ready for Exam III',
+    welcome: `<p>This tool covers the Exam III material: nuclear structure and binding energy, fission, nuclear power plants, fusion, biomass, geothermal energy and heat pumps, energy conservation and electric vehicles, and CO₂ capture. A few problems mix in earlier fundamentals (Q = mcΔT, phase changes, the ideal gas law, stoichiometry, efficiency), and the solar heater problem practices experimental design. Earlier topics are in the Exam I and Exam II tabs. It is built from Prof. Porosoff's lectures, homework, last year's exam, and the Exam III study guide.</p>
+          <p><strong>Study Guide</strong> is the official topic list and equation sheet, with a checklist and links to matching practice.<br>
+          <strong>Flash Cards</strong> drill the equations and concepts you need to recall quickly.<br>
+          <strong>Practice Problems</strong> are 20 exam-style problems, including all four study guide practice problems, each with a hint and a fully worked solution.</p>`,
+    strip: `<span><b>Exam III:</b> Friday, Dec. 11, 10:25-11:40 am, Hylan 201</span>
+          <span><b>Covers:</b> nuclear, biomass, geothermal, conservation, and CO₂ capture, plus earlier fundamentals</span>
+          <span><b>Bring:</b> a calculator and 1 sheet of handwritten notes</span>`,
+    lead: 'The Exam III study guide, topic by topic. Items marked Exam I review or Exam II review build on earlier material.',
+    callout: `<b>Exam III:</b> Friday, Dec. 11, 10:25-11:40 am, Hylan 201. You may bring <b>1 sheet of handwritten notes</b>. Building that sheet from this guide and the equation sheet below is good studying in itself.`
   }
 };
-let EXAM = '2', PROBLEMS, CARDS, GUIDE, DECKS;
+let EXAM = '3', PROBLEMS, CARDS, GUIDE, DECKS;
 function applyExam(e) {
   EXAM = e;
   const x = EXAMS[e];
   PROBLEMS = x.problems; CARDS = x.cards; GUIDE = x.guide; DECKS = x.decks;
 }
-// Exam I keeps its original storage keys; Exam II keys are prefixed.
+// Exam I keeps its original storage keys; later exams' keys are prefixed.
 function gk(k) { return EXAM === '1' ? k : EXAM + ':' + k; }
 function kk(id) { return EXAM === '1' ? id : EXAM + ':' + id; }
 
@@ -1637,7 +2311,7 @@ function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(stor
 const store = loadStore();
 store.guide = store.guide || {};
 store.known = store.known || {};
-applyExam(store.exam === '1' ? '1' : '2');
+applyExam(store.v === 3 && EXAMS[store.exam] ? store.exam : '3');
 
 let currentFilter = "All";
 let currentTab = "home";
@@ -1649,6 +2323,7 @@ function escapeHtml(text) {
 function fmt(text) {
   return escapeHtml(text)
     .replace(/_\{([^}]*)\}/g, '<sub>$1</sub>')
+    .replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>')
     .replace(/\[\[([\s\S]*?)\]\]/g, '<span class="ans">$1</span>');
 }
 
@@ -1691,10 +2366,11 @@ function updateHomeStats() {
 }
 
 // ── Study guide ──
-function linkTags(q, deck, ex1) {
+function linkTags(q, deck, ex1, ex2) {
   let h = '';
   (q || []).forEach(n => { h += `<button class="qlink" onclick="event.preventDefault();event.stopPropagation();openProblem(${n})">Q${n}</button>`; });
   if (ex1) h += `<button class="qlink ex1" onclick="event.preventDefault();event.stopPropagation();switchExam('1','guide')">Exam I review</button>`;
+  if (ex2) h += `<button class="qlink ex1" onclick="event.preventDefault();event.stopPropagation();switchExam('2','guide')">Exam II review</button>`;
   if (deck) h += `<button class="qlink deck" onclick="event.preventDefault();event.stopPropagation();openDeck('${deck}')">${DECKS[deck].name} cards</button>`;
   return h ? `<span class="links">${h}</span>` : '';
 }
@@ -1705,12 +2381,12 @@ function renderGuide() {
     html += `<div class="guide-block${sec.added ? ' added' : ''}"><div class="guide-head"><div class="guide-title">${sec.title}</div>${sec.note ? `<div class="guide-note">${sec.note}</div>` : ''}</div><ul class="guide-list">`;
     sec.items.forEach((it, ii) => {
       const k = si + '.' + ii; const on = !!store.guide[gk(k)];
-      html += `<li class="guide-item${on ? ' done' : ''}"><input type="checkbox" id="g-${si}-${ii}" ${on ? 'checked' : ''} onchange="toggleGuide('${k}', this.checked)"><div><label for="g-${si}-${ii}">${it.html}</label>${linkTags(it.q, it.deck, it.ex1)}`;
+      html += `<li class="guide-item${on ? ' done' : ''}"><input type="checkbox" id="g-${si}-${ii}" ${on ? 'checked' : ''} onchange="toggleGuide('${k}', this.checked)"><div><label for="g-${si}-${ii}">${it.html}</label>${linkTags(it.q, it.deck, it.ex1, it.ex2)}`;
       if (it.subs) {
         html += '<ul class="sub-list">';
         it.subs.forEach((s, ssi) => {
           const sk = k + '.' + ssi; const son = !!store.guide[gk(sk)];
-          html += `<li class="${son ? 'done' : ''}"><input type="checkbox" id="g-${si}-${ii}-${ssi}" ${son ? 'checked' : ''} onchange="toggleGuide('${sk}', this.checked)"><div><label for="g-${si}-${ii}-${ssi}"><span class="txt">${s.html}</span></label>${linkTags(s.q, s.deck, s.ex1)}</div></li>`;
+          html += `<li class="${son ? 'done' : ''}"><input type="checkbox" id="g-${si}-${ii}-${ssi}" ${son ? 'checked' : ''} onchange="toggleGuide('${sk}', this.checked)"><div><label for="g-${si}-${ii}-${ssi}"><span class="txt">${s.html}</span></label>${linkTags(s.q, s.deck, s.ex1, s.ex2)}</div></li>`;
         });
         html += '</ul>';
       }
@@ -1927,7 +2603,7 @@ function renderExamChrome() {
 function switchExam(e, tab) {
   if (e !== EXAM) {
     applyExam(e);
-    store.exam = e; saveStore();
+    store.exam = e; store.v = 3; saveStore();
     currentFilter = 'All';
     openSet.clear();
     fcDeck = 'All'; fcIndex = 0; fcFlipped = false;
@@ -1942,6 +2618,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const h = (location.hash || '').replace('#', '');
   if (/exam1/.test(h)) applyExam('1');
   if (/exam2/.test(h)) applyExam('2');
+  if (/exam3/.test(h)) applyExam('3');
   buildOrder();
   renderExamChrome();
   const tab = h.split('-').pop();
